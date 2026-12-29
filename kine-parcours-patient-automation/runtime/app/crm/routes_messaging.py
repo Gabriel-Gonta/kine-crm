@@ -197,7 +197,7 @@ def build_router(ctx: CrmContext) -> APIRouter:
         return out
 
     @r.post("/conversations/{phone}/draft")
-    def draft(phone: str, p: Principal = Depends(ctx.auth)) -> dict[str, str]:
+    def draft(phone: str, p: Principal = Depends(ctx.auth)) -> dict[str, Any]:
         phone = normalize_phone(phone)
         pt = can_see_phone(p, phone)
         msgs = [m for m in thread(phone, 40) if m["direction"] != "note"]

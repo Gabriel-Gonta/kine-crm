@@ -77,7 +77,7 @@ def test_gate_requires_its_own_key(env: dict[str, Any]) -> None:
 
 def test_waiting_room_screen_needs_the_secret_token(env: dict[str, Any]) -> None:
     c = Client(env["app"]).c
-    for guess in ("x", "1", "../../etc/passwd", "' OR 1=1 --", "a" * 64):
+    for guess in ("x", "1", "../../etc/passwd", "' OR 1=1 --", "a" * 64, "é", "ß😀"):
         assert c.get(f"/admin/api/v2/display/{guess}").status_code == 404
 
 
@@ -102,6 +102,23 @@ def test_csrf_token_from_another_session_is_refused(env: dict[str, Any]) -> None
     _, other = make_user(admin, app, "secretariat", "sec@belkhaan.fr")
     admin.csrf = other.csrf
     assert admin.post("/tasks", json={"title": "x"}).status_code == 403
+
+
+def test_odd_characters_never_crash_the_checks(env: dict[str, Any]) -> None:
+    """Accents, exposants ou emoji dans un jeton ou un code : refus propre, jamais d'erreur 500."""
+    from app.crm.security import safe_equal, verify_totp
+
+    assert not safe_equal("é", "e") and safe_equal("é", "é") and not safe_equal(None, "x")
+    assert not verify_totp("JBSWY3DPEHPK3PXP", "１２３４５６") and not verify_totp("JBSWY3DPEHPK3PXP", "12345²")
+    admin = login(env["app"], "titulaire@belkhaan.fr", PWD)
+    r = admin.c.post("/admin/api/v2/tasks", json={"title": "x"}, headers={"X-CSRF-Token": "jeton-forgé-é".encode()})
+    assert r.status_code == 403
+
+
+def test_bad_values_get_a_clear_refusal_not_a_crash(env: dict[str, Any]) -> None:
+    admin = login(env["app"], "titulaire@belkhaan.fr", PWD)
+    assert admin.get("/agenda/free-slots", params={"day": "¬"}).status_code in (400, 422)
+    assert admin.post("/tasks", json={"title": "x", "patient_id": "n-existe-pas"}).status_code in (404, 409, 422)
 
 
 # --------------------------------------------------------------------------- 3. session

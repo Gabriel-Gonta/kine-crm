@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import sqlite3
 import os
 from pathlib import Path
 from typing import Any, Callable
@@ -104,6 +105,18 @@ def create_crm(app: FastAPI, legacy: Settings, get_store: Callable[[], Any], *, 
             loc = ".".join(str(x) for x in e.get("loc", []) if x not in ("body", "query", "path"))
             fields.append({"field": loc, "message": e.get("msg", "")[:120]})
         return JSONResponse(status_code=422, content={"detail": "Certains champs sont invalides.", "fields": fields})
+
+    @app.exception_handler(sqlite3.IntegrityError)
+    async def integrity_handler(request: Request, exc: sqlite3.IntegrityError) -> JSONResponse:
+        # Référence vers un élément inexistant, doublon… : c'est la requête qui est fausse, pas le serveur.
+        log.info("requête refusée par la base sur %s : %s", request.url.path, exc)
+        return JSONResponse(status_code=409, content={"detail": "Cette opération est impossible : un élément lié est introuvable ou existe déjà."})
+
+    @app.exception_handler(ValueError)
+    @app.exception_handler(OverflowError)
+    async def bad_value_handler(request: Request, exc: Exception) -> JSONResponse:
+        log.info("valeur invalide sur %s : %s", request.url.path, type(exc).__name__)
+        return JSONResponse(status_code=422, content={"detail": "Une valeur envoyée est invalide (date, nombre ou format)."})
 
     @app.exception_handler(Exception)
     async def crash_handler(request: Request, exc: Exception) -> JSONResponse:

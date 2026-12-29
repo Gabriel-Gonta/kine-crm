@@ -82,22 +82,24 @@ jobs:
         run: npm audit --audit-level=moderate
 
   attaque:
-    name: Attaque automatique de l'appli démarrée (OWASP ZAP)
+    name: Attaque de l'appli démarrée (fuzzing authentifié + OWASP ZAP)
     needs: [serveur]
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -r $RUNTIME/requirements.txt
+      - run: pip install -r $RUNTIME/requirements.txt schemathesis==4.36.5
       # Le mode strict (pré-prod/prod) est déjà vérifié par tests/test_security.py ; ici on démarre le serveur
-      # avec sa description d'API publiée, pour que ZAP attaque chacune des routes.
+      # avec sa description d'API publiée pour que les attaques visent chacune des routes.
       - name: Démarre le serveur
         working-directory: ${{ env.RUNTIME }}
         run: |
-          export CRM_ENV=development CRM_JOBS=off CRM_DATA_DIR=$RUNNER_TEMP/data SQLITE_PATH=$RUNNER_TEMP/c.db
+          export CRM_ENV=development CRM_JOBS=off CRM_COOKIE_SECURE=false CRM_DATA_DIR=$RUNNER_TEMP/data SQLITE_PATH=$RUNNER_TEMP/c.db
+          export CRM_BOOTSTRAP_EMAIL=fuzz@belkhaan.fr CRM_BOOTSTRAP_PASSWORD=$(openssl rand -hex 16)
+          echo "$CRM_BOOTSTRAP_PASSWORD" > $RUNNER_TEMP/fuzzpwd
           export CONFIG_DIR=$PWD/../automation-core/config
           export CRM_ENCRYPTION_KEY=$(python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
           export CRM_HASH_PEPPER=$(openssl rand -hex 32) ADMIN_JWT_SECRET=$(openssl rand -hex 32) ADMIN_PASSWORD=$(openssl rand -hex 24)
@@ -105,17 +107,34 @@ jobs:
           nohup uvicorn app.main:app --host 0.0.0.0 --port 8090 > $RUNNER_TEMP/server.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://localhost:8090/healthz && exit 0; sleep 1; done
           cat $RUNNER_TEMP/server.log; exit 1
-      - name: Scan ZAP (échoue sur toute alerte de niveau FAIL)
-        uses: zaproxy/action-api-scan@v0.9.0
+      - name: Fuzzing de toutes les routes, connecté en titulaire (aucune erreur 500 tolérée)
+        working-directory: ${{ env.RUNTIME }}
+        run: |
+          python tests/fuzz/session.py http://localhost:8090 fuzz@belkhaan.fr "$(cat $RUNNER_TEMP/fuzzpwd)" $RUNNER_TEMP/h
+          st run http://localhost:8090/openapi.json \
+            -H "$(sed -n 1p $RUNNER_TEMP/h)" -H "$(sed -n 2p $RUNNER_TEMP/h)" \
+            --checks not_a_server_error --max-examples 8 --workers 2 --phases coverage,fuzzing \
+            --exclude-path-regex 'logout|/auth/password|/auth/totp|/users/.*/reset|/doctolib/refresh'
+      - name: Aucune trace d'erreur interne côté serveur
+        if: always()
+        run: |
+          if grep -q "Traceback" $RUNNER_TEMP/server.log; then
+            grep -B2 -A30 "Traceback" $RUNNER_TEMP/server.log | head -150; exit 1; fi
+      - name: Scan OWASP ZAP de l'API
+        run: |
+          mkdir -p $RUNNER_TEMP/zap && chmod 777 $RUNNER_TEMP/zap && cp .zap/rules.tsv $RUNNER_TEMP/zap/
+          docker run --rm --network host -v $RUNNER_TEMP/zap:/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable \
+            zap-api-scan.py -t http://localhost:8090/openapi.json -f openapi -c rules.tsv \
+            -J rapport.json -r rapport.html -I -z "-config api.disablekey=true" || true
+          test -s $RUNNER_TEMP/zap/rapport.json
+      - name: Verdict ZAP (bloque sur tout risque moyen ou élevé)
+        run: python .zap/verdict.py $RUNNER_TEMP/zap/rapport.json .zap/rules.tsv
+      - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          target: http://localhost:8090/openapi.json
-          format: openapi
-          rules_file_name: .zap/rules.tsv
-          cmd_options: "-I -z '-config api.disablekey=true'"
-          allow_issue_writing: false
-          fail_action: true
-          artifact_name: rapport-zap
-        continue-on-error: false
+          name: rapport-zap
+          path: ${{ runner.temp }}/zap/rapport.*
+          if-no-files-found: ignore
 
   preprod:
     name: Publication pour la pré-prod

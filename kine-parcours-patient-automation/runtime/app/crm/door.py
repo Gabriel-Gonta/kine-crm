@@ -335,4 +335,4 @@ def ensure_env_device(ctx: CrmContext) -> None:
 
 
 def constant_time_equal(a: str, b: str) -> bool:
-    return hmac.compare_digest(a, b)
+    return hmac.compare_digest((a or "").encode("utf-8"), (b or "").encode("utf-8"))

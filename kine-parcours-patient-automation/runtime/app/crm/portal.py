@@ -115,7 +115,7 @@ def build_router(ctx: CrmContext) -> APIRouter:
         row = db.one("SELECT * FROM crm_portal_otps WHERE phone = ?", (phone,))
         if not row or datetime.fromisoformat(row["expires_at"]) < datetime.now(timezone.utc) or row["attempts"] >= 5:
             raise HTTPException(status_code=401, detail="Code expiré. Demandez-en un nouveau.")
-        if not hmac.compare_digest(row["code_hash"], ctx.crypto.fingerprint(body.code)):
+        if not hmac.compare_digest(row["code_hash"].encode(), ctx.crypto.fingerprint(body.code).encode()):
             db.execute("UPDATE crm_portal_otps SET attempts = attempts + 1 WHERE id = ?", (row["id"],))
             raise HTTPException(status_code=401, detail="Code incorrect.")
         db.execute("DELETE FROM crm_portal_otps WHERE id = ?", (row["id"],))
@@ -398,7 +398,7 @@ def build_display_router(ctx: CrmContext) -> APIRouter:
     def display(token: str, request: Request) -> dict[str, Any]:
         rate_limiter.check(f"display:{client_ip(request)}", limit=60, per_seconds=60)
         expected = db.get_setting("display_token", "")
-        if not expected or not hmac.compare_digest(token, expected):
+        if not expected or not hmac.compare_digest(token.encode("utf-8"), expected.encode("utf-8")):
             raise HTTPException(status_code=404, detail="not found")
         cab = cabinet_settings(ctx)
         since = ctx.iso(ctx.now() - timedelta(minutes=3))

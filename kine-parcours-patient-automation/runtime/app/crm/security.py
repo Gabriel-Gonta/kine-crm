@@ -87,6 +87,11 @@ def hash_password(password: str) -> str:
     return f"scrypt${salt.hex()}${digest.hex()}"
 
 
+def safe_equal(a: str | None, b: str | None) -> bool:
+    """Comparaison à temps constant qui accepte n'importe quel texte (accents, emoji) sans planter."""
+    return hmac.compare_digest((a or "").encode("utf-8"), (b or "").encode("utf-8"))
+
+
 def verify_password(password: str, stored: str) -> bool:
     try:
         algo, salt_hex, digest_hex = stored.split("$", 2)
@@ -129,10 +134,10 @@ def _totp_at(secret: str, counter: int) -> str:
 
 def verify_totp(secret: str, code: str, *, window: int = 1, at: float | None = None) -> bool:
     code = (code or "").strip().replace(" ", "")
-    if not (code.isdigit() and len(code) == 6) or not secret:
+    if not (code.isascii() and code.isdigit() and len(code) == 6) or not secret:
         return False
     counter = int((at or time.time()) // 30)
-    return any(hmac.compare_digest(_totp_at(secret, counter + d), code) for d in range(-window, window + 1))
+    return any(safe_equal(_totp_at(secret, counter + d), code) for d in range(-window, window + 1))
 
 
 def totp_uri(secret: str, email: str, issuer: str) -> str:
@@ -274,7 +279,7 @@ class SessionManager:
             raise HTTPException(status_code=403, detail="Votre accès n'est pas ouvert à cette date.")
         if request.method not in ("GET", "HEAD", "OPTIONS"):
             sent = request.headers.get(CSRF_HEADER) or ""
-            if not hmac.compare_digest(sent, row["csrf_token"]):
+            if not safe_equal(sent, row["csrf_token"]):
                 raise HTTPException(status_code=403, detail="Jeton de sécurité invalide. Rechargez la page.")
         # Mise à jour de l'activité au plus toutes les 60 s pour limiter les écritures.
         if _utc(row["last_seen_at"]) + timedelta(seconds=60) < now:

@@ -32,7 +32,7 @@ say() { printf '\n==> %s\n' "$*"; }
 say "Paquets nécessaires"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq git python3 python3-venv python3-pip nginx certbot apache2-utils ufw >/dev/null
+apt-get install -y -qq git python3 python3-venv python3-pip nginx certbot apache2-utils ufw fail2ban >/dev/null
 
 say "Pare-feu : seulement SSH, HTTP et HTTPS"
 # Le VPS héberge aussi la prod WhatsApp : on n'active PAS un pare-feu qui pourrait lui couper un port.
@@ -180,6 +180,9 @@ systemctl daemon-reload
 systemctl enable --now $SVC >/dev/null
 systemctl restart $SVC
 systemctl enable --now kinecrm-update.timer >/dev/null
+
+install -m 644 $APP/deploy/preprod/fail2ban-kinecrm.conf /etc/fail2ban/jail.d/kinecrm.conf
+systemctl enable fail2ban >/dev/null 2>&1; systemctl restart fail2ban || true
 
 say "nginx + certificat HTTPS"
 install -d /var/www/letsencrypt /etc/nginx/snippets

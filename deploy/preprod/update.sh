@@ -26,6 +26,15 @@ install -m 644 $APP/deploy/preprod/kinecrm-headers.conf /etc/nginx/snippets/kine
 install -m 644 $APP/deploy/preprod/kinecrm-proxy.conf /etc/nginx/snippets/kinecrm-proxy.conf
 install -m 644 $APP/deploy/preprod/nginx-crm.conf /etc/nginx/sites-available/kinecrm.conf
 install -m 755 $APP/deploy/preprod/update.sh /usr/local/sbin/kinecrm-update
+# Anti force brute sur le mot de passe d'accès : fail2ban (idempotent).
+if ! command -v fail2ban-client >/dev/null; then
+  DEBIAN_FRONTEND=noninteractive apt-get install -y -qq fail2ban >/dev/null
+fi
+if ! cmp -s $APP/deploy/preprod/fail2ban-kinecrm.conf /etc/fail2ban/jail.d/kinecrm.conf; then
+  install -m 644 $APP/deploy/preprod/fail2ban-kinecrm.conf /etc/fail2ban/jail.d/kinecrm.conf
+  systemctl enable fail2ban >/dev/null 2>&1 || true
+  systemctl restart fail2ban || echo "fail2ban n'a pas redémarré (la pré-prod continue)"
+fi
 nginx -t -q && systemctl reload nginx
 systemctl restart kinecrm
 

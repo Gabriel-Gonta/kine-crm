@@ -14,7 +14,9 @@ from app.crm.security import _totp_at  # noqa: E402
 base, email, password, out = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 c = httpx.Client(base_url=base)
 r = c.post("/admin/api/v2/auth/login", json={"email": email, "password": password})
-r.raise_for_status()
+if r.status_code != 200:
+    print(f"::error title=Fuzzing::connexion du compte de test refusée ({r.status_code}) : {r.text[:200]}")
+    sys.exit(1)
 csrf = r.json()["csrf"]
 h = {"X-CSRF-Token": csrf}
 secret = c.get("/admin/api/v2/auth/totp/setup", headers=h).json()["secret"]

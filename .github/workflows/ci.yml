@@ -98,7 +98,7 @@ jobs:
         working-directory: ${{ env.RUNTIME }}
         run: |
           export CRM_ENV=development CRM_JOBS=off CRM_COOKIE_SECURE=false CRM_DATA_DIR=$RUNNER_TEMP/data SQLITE_PATH=$RUNNER_TEMP/c.db
-          export CRM_BOOTSTRAP_EMAIL=fuzz@belkhaan.fr CRM_BOOTSTRAP_PASSWORD=$(openssl rand -hex 16)
+          export CRM_BOOTSTRAP_EMAIL=fuzz@belkhaan.fr CRM_BOOTSTRAP_PASSWORD="Fz-$(openssl rand -hex 12)-Ci"
           echo "$CRM_BOOTSTRAP_PASSWORD" > $RUNNER_TEMP/fuzzpwd
           export CONFIG_DIR=$PWD/../automation-core/config
           export CRM_ENCRYPTION_KEY=$(python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")

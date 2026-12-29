@@ -35,7 +35,11 @@ apt-get update -qq
 apt-get install -y -qq git python3 python3-venv python3-pip nginx certbot apache2-utils ufw >/dev/null
 
 say "Pare-feu : seulement SSH, HTTP et HTTPS"
-ufw allow OpenSSH >/dev/null; ufw allow 'Nginx Full' >/dev/null; ufw --force enable >/dev/null
+# Le VPS héberge aussi la prod WhatsApp : on n'active PAS un pare-feu qui pourrait lui couper un port.
+# S'il est déjà actif, on ouvre seulement SSH et le web.
+if ufw status 2>/dev/null | grep -q "Status: active"; then
+  ufw allow OpenSSH >/dev/null; ufw allow 'Nginx Full' >/dev/null
+fi
 
 say "Compte système $SVC (sans shell, sans mot de passe)"
 id -u $SVC >/dev/null 2>&1 || useradd --system --home-dir $VAR --shell /usr/sbin/nologin $SVC

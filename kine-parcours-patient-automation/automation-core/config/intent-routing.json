@@ -1,0 +1,26 @@
+{
+  "dispatcher_scenario": "WA-Dispatcher",
+  "recognized_intentions": [
+    "rdv",
+    "faq_acces",
+    "faq_paiement",
+    "faq_documents",
+    "faq_stationnement",
+    "faq_tenue",
+    "faq_regles",
+    "retard",
+    "annulation",
+    "besoin_humain"
+  ],
+  "routes": {
+    "rdv": "WA-Orientation-Doctolib",
+    "faq_*": "WA-FAQ",
+    "faq_regles": "WA-Regles-Cabinet",
+    "retard": "WA-Retard",
+    "annulation": "WA-Annulation",
+    "besoin_humain": "WA-Escalade",
+    "default": "WA-FAQ"
+  },
+  "normalization": ".trim().toLowerCase()",
+  "target_processing_time_ms": 3000
+}

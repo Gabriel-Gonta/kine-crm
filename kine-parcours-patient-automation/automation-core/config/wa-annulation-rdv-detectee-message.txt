@@ -1,0 +1,8 @@
+Bonjour,
+
+Nous avons bien pris en compte l'annulation de votre rendez-vous du [appointment_date] à [appointment_time].
+
+Si vous souhaitez reprendre un créneau, vous pouvez réserver sur Doctolib : https://www.doctolib.fr/masseur-kinesitherapeute/argenteuil/sarah-tayach
+
+À bientôt,
+L'équipe Belkhaan Kine

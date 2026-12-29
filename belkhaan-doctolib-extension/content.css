@@ -1,0 +1,108 @@
+#belkhaan-dock {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483646;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+#belkhaan-dock * {
+  box-sizing: border-box;
+}
+
+#belkhaan-toggle {
+  border: 0;
+  background: #1f4d45;
+  color: #f4faf8;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(16, 40, 36, 0.25);
+}
+
+#belkhaan-panel {
+  display: none;
+  width: 320px;
+  margin-bottom: 10px;
+  background: #f7faf9;
+  color: #16332e;
+  border: 1px solid #d5e4df;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 16px 40px rgba(16, 40, 36, 0.18);
+}
+
+#belkhaan-panel.is-open {
+  display: block;
+}
+
+#belkhaan-panel h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+#belkhaan-panel p {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: #5b736e;
+}
+
+#belkhaan-panel label {
+  display: block;
+  font-size: 11px;
+  color: #5b736e;
+  margin: 8px 0 4px;
+}
+
+#belkhaan-panel input {
+  width: 100%;
+  border: 1px solid #c9d9d4;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 13px;
+  background: #fff;
+  color: #16332e;
+}
+
+#belkhaan-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#belkhaan-actions button {
+  flex: 1;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#belkhaan-scan {
+  background: transparent;
+  color: #1f4d45;
+  border: 1px solid #1f4d45 !important;
+}
+
+#belkhaan-send {
+  background: #1f4d45;
+  color: #f4faf8;
+}
+
+#belkhaan-status {
+  margin-top: 8px;
+  font-size: 12px;
+  min-height: 1.2em;
+}
+
+#belkhaan-status.ok {
+  color: #1f6b4a;
+}
+
+#belkhaan-status.err {
+  color: #b42318;
+}

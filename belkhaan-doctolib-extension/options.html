@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Belkhaan · options</title>
+    <style>
+      body {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        max-width: 520px;
+        margin: 3rem auto;
+        color: #16332e;
+        background: #f4f7f6;
+      }
+      h1 { font-size: 1.3rem; }
+      label { display: block; margin-top: 1rem; font-size: 0.9rem; }
+      input {
+        width: 100%;
+        padding: 0.6rem;
+        margin-top: 0.3rem;
+        border: 1px solid #c9d9d4;
+        border-radius: 8px;
+      }
+      button {
+        margin-top: 1.2rem;
+        border: 0;
+        background: #1f4d45;
+        color: #fff;
+        padding: 0.7rem 1.1rem;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      #ok { margin-top: 0.8rem; color: #1f6b4a; }
+    </style>
+  </head>
+  <body>
+    <h1>Belkhaan · Doctolib → WhatsApp</h1>
+    <p>Extension privée du cabinet. Colle le secret webhook du VPS.</p>
+    <label>
+      URL API
+      <input id="apiUrl" value="https://api.belkhaan-kine.fr" />
+    </label>
+    <label>
+      Secret (WEBHOOK_SECRET)
+      <input id="secret" type="password" autocomplete="off" />
+    </label>
+    <button id="save" type="button">Enregistrer</button>
+    <p id="ok"></p>
+    <script src="options.js"></script>
+  </body>
+</html>

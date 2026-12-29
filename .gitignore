@@ -1,0 +1,32 @@
+# Secrets et données : jamais dans le dépôt
+.env
+.env.*
+!.env.example
+*.env
+!crm.env.example
+data/
+*.db
+*.sqlite*
+*.pem
+*.key
+.htpasswd
+uploads/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+dist-demo/
+belkhaan-admin/demo/acces.json
+
+# Divers
+.DS_Store
+.idea/
+.vscode/

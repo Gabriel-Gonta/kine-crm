@@ -1,0 +1,5 @@
+Votre rendez-vous est prévu le [DATE] à [HEURE].
+
+Adresse : 265 Rue d'Épinay, 95100 Argenteuil.
+
+Si vous devez modifier ou annuler, utilisez Doctolib : [LIEN]

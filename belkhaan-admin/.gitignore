@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+
+# Démo locale (comptes et secrets de test générés)
+demo/acces.json
+dist-demo

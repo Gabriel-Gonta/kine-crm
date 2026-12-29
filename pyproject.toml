@@ -1,0 +1,23 @@
+[tool.ruff]
+line-length = 160
+target-version = "py312"
+extend-exclude = ["belkhaan-admin", "**/node_modules"]
+
+[tool.ruff.lint]
+# Erreurs réelles (pyflakes), pièges courants (bugbear) et règles de sécurité (bandit, via S).
+select = ["E9", "F", "B", "S"]
+ignore = [
+  "B008",  # Depends(...) en valeur par défaut : c'est le fonctionnement normal de FastAPI
+  "S101",  # assert dans les tests
+  "S608",  # requêtes construites uniquement avec des fragments fixes et des « ? » ; couvert par tests/test_security.py
+  "S311",  # random non cryptographique utilisé seulement pour des données de démo
+  "S110", "S112",  # try/except volontaires autour d'envois best-effort (WhatsApp, e-mail) : journalisés en amont
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["F811", "S105", "S106", "S108", "S603"]  # fixtures réutilisées, mots de passe de test
+"**/scripts/demo_seed.py" = ["S105", "S106", "B007", "F841"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "node_modules"]
+skips = ["B608"]  # voir S608 ci-dessus

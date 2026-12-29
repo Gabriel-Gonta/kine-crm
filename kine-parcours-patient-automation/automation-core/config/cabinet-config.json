@@ -1,0 +1,35 @@
+{
+  "cabinet_name": "Cabinet de kinesitherapie",
+  "cabinet_address": "265 Rue d'Epinay, 95100 Argenteuil",
+  "doctolib_link": "https://www.doctolib.fr/masseur-kinesitherapeute/argenteuil/sarah-tayach",
+  "internal_alert_email": "contact@belkhaan-kine.fr",
+  "cabinet_whatsapp_phone": "+33744803452",
+  "from_email_address": "contact@belkhaan-kine.fr",
+  "sms_sender_id": "KineCabinet",
+  "praticien_default_name": "Cabinet",
+  "appointment_default_type": "Consultation",
+  "parking": {
+    "parking_street_1": "Rue de Champguerin (2-5 min)",
+    "parking_street_2": "Rue des Bretons (5-7 min)",
+    "secondary_access_note": "Acces via Place des Landais si stationnement plus bas dans la Rue de Champguerin"
+  },
+  "payment_methods": ["CB", "cheque"],
+  "tenue": "souple, fluide ou sportive",
+  "documents_essentiels": [
+    "ordonnance medicale",
+    "carte de mutuelle",
+    "attestation de droits",
+    "documents AT si concerne"
+  ],
+  "data_retention": {
+    "documents_max_size_mb": 10,
+    "documents_allowed_formats": ["jpg", "jpeg", "png", "pdf"],
+    "retention_duration_months": 24,
+    "secure_storage": "Google Drive cabinet (acces restreint, dossier patient)"
+  },
+  "rgpd": {
+    "controller_legal_entity": "Cabinet de kinesitherapie Belkhaan",
+    "opt_in_collection_channel": "Doctolib (case a cocher reservation) + confirmation cabinet",
+    "right_to_erase_email": "contact@belkhaan-kine.fr"
+  }
+}

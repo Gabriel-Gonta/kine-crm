@@ -1,0 +1,7 @@
+Analyse ce document medical. Retourne UNIQUEMENT un JSON:
+{
+  "doc_type": "ordonnance|mutuelle|attestation_droits|document_AT|inconnu",
+  "lisible": true|false,
+  "raison_illisible": "null|flou|tronque|vide|corrompu",
+  "complet": true|false
+}

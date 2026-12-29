@@ -1,0 +1,1 @@
+Le document que vous nous avez transmis ({{ doc_type }}) n'est pas exploitable : il semble flou, tronqué ou incomplet. Pourriez-vous nous envoyer une nouvelle photo, nette et complète, à la lumière ? Merci pour votre compréhension.

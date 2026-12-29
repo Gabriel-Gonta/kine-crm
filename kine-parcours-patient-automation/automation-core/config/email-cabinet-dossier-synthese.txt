@@ -1,0 +1,14 @@
+Objet : Synthese dossier - [NOM PATIENT] - [DATE RDV]
+
+Synthese automatique du dossier patient (usage administratif uniquement) :
+
+Patient : [PRENOM NOM]
+Telephone : [TELEPHONE]
+Email : [EMAIL]
+Rendez-vous : [DATE] a [HEURE] ([STATUT RDV])
+Statut documentaire : [DOC_STATUS]
+Documents manquants : [MISSING_DOCS]
+Dernier echange WhatsApp : [DERNIER_MESSAGE_RESUME]
+Escalade active : [ESCALADE_ACTIVE]
+
+Cette synthese est generee par l'assistant virtuel ; verification humaine recommandee avant le rendez-vous.

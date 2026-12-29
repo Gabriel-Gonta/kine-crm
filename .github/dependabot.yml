@@ -1,0 +1,14 @@
+# Mises à jour de sécurité proposées automatiquement (chaque pull request repasse par toute la CI).
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /kine-parcours-patient-automation/runtime
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+  - package-ecosystem: npm
+    directory: /belkhaan-admin
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

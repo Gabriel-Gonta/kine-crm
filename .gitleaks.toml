@@ -1,0 +1,17 @@
+# Configuration gitleaks : règles par défaut + exceptions pour les valeurs FACTICES des tests et de la démo.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Valeurs de test et de démonstration, sans valeur réelle"
+paths = [
+  '''kine-parcours-patient-automation/runtime/tests/''',
+  '''belkhaan-admin/src/__tests__/''',
+  '''belkhaan-admin/package-lock\.json''',
+  '''belkhaan-admin/browser-demo/''',
+  '''kine-parcours-patient-automation/runtime/scripts/demo\.sh''',
+]
+regexes = [
+  '''Demo-Belkhaan-2026!''',
+  '''demo-gate-key-local-only''',
+]

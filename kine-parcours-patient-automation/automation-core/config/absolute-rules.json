@@ -1,0 +1,17 @@
+{
+  "medical_questions_policy": "L'IA ne répond jamais à une question médicale -> escalade immédiate",
+  "booking_policy": "Le système ne réserve jamais à la place du patient (Doctolib uniquement)",
+  "parking_promise_policy": "L'IA ne promet jamais une place de stationnement",
+  "reste_a_charge_policy": "Toujours utiliser la formule canonique du PDF: 'Les conditions de prise en charge et l'éventuel reste à charge dépendent de votre situation administrative et de votre couverture complémentaire.'",
+  "reste_a_charge_canonical_text": "Les conditions de prise en charge et l'éventuel reste à charge dépendent de votre situation administrative et de votre couverture complémentaire.",
+  "consultation_quiet_hours_policy": "Aucun message pendant la consultation (plages horaires à configurer)",
+  "opt_in_policy": "Aucun envoi WhatsApp sans whatsapp_opt_in=true. Aucun envoi SMS sans sms_opt_in=true (RGPD).",
+  "cabinet_address": "265 Rue d'Épinay, 95100 Argenteuil",
+  "parking_recommendations": [
+    "Rue Champguerin 2-5 min",
+    "Rue des Bretons 5-7 min",
+    "Pl. des Landais"
+  ],
+  "ia_perimetre_strict": "L'IA reste strictement administrative et pratique. Aucun avis médical, aucune décision clinique ou thérapeutique. Aucune invention d'information. Aucune promesse de stationnement. Aucun dépassement d'honoraires non cadré. Aucune modification de RDV Doctolib sans workflow défini.",
+  "implication_patient_clause": "Votre implication est essentielle au bon déroulement et à l'efficacité de votre rééducation."
+}

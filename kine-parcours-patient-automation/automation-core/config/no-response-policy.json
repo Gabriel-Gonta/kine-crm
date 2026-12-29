@@ -1,0 +1,11 @@
+{
+  "description": "Cas d'usage PDF : patient sans reponse apres relance WhatsApp — fallback SMS + alerte cabinet.",
+  "idle_hours_after_last_outbound": 48,
+  "min_hours_before_appointment": 6,
+  "only_if_appointment_upcoming": true,
+  "require_prior_outbound_channel": "whatsapp",
+  "sms_template_file": "sms-no-response-message.txt",
+  "cabinet_email_subject": "Patient sans reponse WhatsApp - [NOM PATIENT] - [DATE RDV]",
+  "cabinet_email_body_template_file": "email-cabinet-patient-sans-reponse.txt",
+  "log_event_type": "patient_sans_reponse_traite"
+}

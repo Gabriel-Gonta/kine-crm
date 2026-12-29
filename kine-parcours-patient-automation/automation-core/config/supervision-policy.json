@@ -1,0 +1,85 @@
+{
+  "name": "Supervision-Policy",
+  "purpose": "Monitoring technique et alertes systeme (PDF page 8 - composant Supervision).",
+  "scenarios_monitored": [
+    "WA-Dispatcher",
+    "WA-FAQ",
+    "WA-Orientation-Doctolib",
+    "Doctolib-RDV-Detection",
+    "WA-Confirmation-RDV",
+    "WA-Controle-Documentaire",
+    "Scheduler-Ordonnance-Prioritaire-J1",
+    "Scheduler-Rappel-J1",
+    "Scheduler-Rappel-H2",
+    "Scheduler-SMS-Fallback",
+    "WA-Retard",
+    "Doctolib-Annulation",
+    "Doctolib-Modification",
+    "WA-Escalade",
+    "Scheduler-Post-Consultation",
+    "Email-Patient-Dossier-Incomplet",
+    "WA-Accueil",
+    "WA-Regles-Cabinet"
+  ],
+  "retry_policy": {
+    "http_max_retries": 3,
+    "http_backoff_seconds": [5, 15, 60],
+    "applies_to": [
+      "https://api.anthropic.com/v1/messages",
+      "https://waba.360dialog.io/v1/messages",
+      "https://api.brevo.com/v3/transactionalSMS/sms"
+    ]
+  },
+  "tech_alerts_email": "contact@belkhaan-kine.fr",
+  "alert_triggers": [
+    {"event": "http_5xx_after_retries", "channel": "email", "severity": "high"},
+    {"event": "claude_quota_exhausted", "channel": "email", "severity": "high"},
+    {"event": "360dialog_unauthorized", "channel": "email", "severity": "critical"},
+    {"event": "brevo_unauthorized", "channel": "email", "severity": "critical"},
+    {"event": "gsheets_quota_exhausted", "channel": "email", "severity": "medium"},
+    {"event": "scenario_skipped_quiet_hours", "channel": "logs_only", "severity": "info"},
+    {"event": "blocked_no_whatsapp_optin", "channel": "logs_only", "severity": "info"},
+    {"event": "blocked_no_sms_optin", "channel": "logs_only", "severity": "info"}
+  ],
+  "healthcheck": {
+    "interval_minutes": 60,
+    "checks": [
+      "Make.com scenarios actifs",
+      "WABA template approved status",
+      "Brevo SMTP up",
+      "Anthropic API up",
+      "Google Sheets quota"
+    ]
+  },
+  "log_event_types_authoritative": [
+    "whatsapp_dispatched",
+    "wa_accueil_sent",
+    "faq_replied",
+    "orientation_doctolib_sent",
+    "doctolib_rdv_detected",
+    "doctolib_rdv_documents_updated",
+    "confirmation_rdv_sent",
+    "document_status_changed",
+    "email_patient_dossier_incomplet_sent",
+    "j1_document_priority_check",
+    "rappel_j1_sent",
+    "rappel_h2_sent",
+    "sms_fallback_sent",
+    "retard_signale",
+    "rdv_annule",
+    "rdv_modifie",
+    "escalade_humaine",
+    "patient_sans_reponse_traite",
+    "patient_sans_reponse_sms",
+    "dossier_synthese_cabinet_sent",
+    "escalade_wa_cabinet_sent",
+    "document_status_changed",
+    "post_consultation_sent",
+    "regles_cabinet_sent",
+    "message_differe",
+    "blocked_no_whatsapp_optin",
+    "blocked_no_sms_optin",
+    "http_retry",
+    "http_failure"
+  ]
+}

@@ -1,0 +1,3 @@
+Objet: Document illisible - [NOM PATIENT] - [DATE RDV]
+
+Le document transmis par [PRENOM NOM] (type : [DOC]) est illisible ou inexploitable. Une demande de renvoi a été effectuée automatiquement. Vérification humaine recommandée avant le rendez-vous.

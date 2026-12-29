@@ -1,0 +1,3 @@
+Je ne trouve pas de rendez-vous à venir associé à votre numéro.
+
+Pour réserver un créneau, utilisez Doctolib : [LIEN]

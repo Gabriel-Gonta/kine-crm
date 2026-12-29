@@ -1,0 +1,12 @@
+{
+  "timezone": "Europe/Paris",
+  "allowed_hours_start": "09:00",
+  "allowed_hours_end": "19:00",
+  "allowed_weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+  "critical_exceptions": [
+    "Scheduler-Rappel-J1",
+    "Scheduler-Rappel-H2",
+    "WA-Escalade"
+  ],
+  "out_of_hours_action": "log_message_differe_and_skip_send"
+}

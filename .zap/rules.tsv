@@ -1,0 +1,3 @@
+10049	IGNORE	(Cache : l'API JSON renvoie déjà no-store)
+10104	IGNORE	(User agent fuzzer : informatif)
+10106	IGNORE	(HTTP seul : normal sur le serveur local de la CI ; en pré-prod/prod nginx impose HTTPS + HSTS, vérifié par les en-têtes)

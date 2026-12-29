@@ -1,0 +1,7 @@
+Objet : Patient sans reponse WhatsApp - [NOM PATIENT] - [DATE RDV]
+
+Alerte automatique : le patient [PRENOM NOM] (tel. [TELEPHONE]) n'a pas repondu sur WhatsApp depuis [HEURES] heures apres notre dernier message, alors qu'un rendez-vous est prevu le [DATE] a [HEURE].
+
+Un SMS de relance a ete envoye automatiquement si le consentement SMS est actif.
+
+Action recommandee : contacter le patient par telephone.

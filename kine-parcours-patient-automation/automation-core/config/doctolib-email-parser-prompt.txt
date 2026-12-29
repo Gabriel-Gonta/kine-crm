@@ -1,0 +1,15 @@
+Extrais les informations suivantes de cet email de confirmation Doctolib
+et retourne UNIQUEMENT un JSON valide sans markdown:
+{
+  "patient_name": string | null,
+  "patient_phone": string | null,
+  "patient_email": string | null,
+  "appointment_date": string | null, 
+  "appointment_time": string | null,
+  "appointment_id": string | null
+}
+Contraintes:
+- appointment_date au format YYYY-MM-DD
+- appointment_time au format HH:MM
+- Si une information est absente, mettre null
+Email: [BODY EMAIL]

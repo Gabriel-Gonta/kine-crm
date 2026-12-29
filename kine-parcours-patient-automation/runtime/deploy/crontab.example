@@ -1,0 +1,22 @@
+# Exemple crontab (utilisateur linux qui possède le dépôt), après adaptation des chemins.
+# crontab -e
+
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+
+# Rappels J-1 / H-2 (+ SMS Brevo si SMS_FALLBACK_ENABLED=true dans .env)
+*/10 * * * * cd /home/ubuntu/kine-server-whatsapp/kine-parcours-patient-automation/runtime && .venv/bin/python3 -m app.workers.reminders >>/home/ubuntu/logs/cabinet-reminders.log 2>&1
+
+# Post-consultation (respecte quiet-hours-policy.json)
+*/15 * * * * cd /home/ubuntu/kine-server-whatsapp/kine-parcours-patient-automation/runtime && .venv/bin/python3 -m app.workers.post_consult >>/home/ubuntu/logs/cabinet-postconsult.log 2>&1
+
+# Keep-alive Doctolib Pro + cache agenda admin (toutes les 3 min)
+*/3 * * * * cd /home/ubuntu/kine-server-whatsapp/kine-parcours-patient-automation/runtime && .venv/bin/python3 -m app.workers.keep_doctolib_session >>/home/ubuntu/logs/cabinet-doctolib-keepalive.log 2>&1
+
+# Scan agenda Doctolib Pro (nouveaux RDV → WhatsApp). Relance périodique si session OK.
+*/10 * * * * cd /home/ubuntu/kine-server-whatsapp/kine-parcours-patient-automation/runtime && .venv/bin/python3 -m app.workers.scan_doctolib_agenda >>/home/ubuntu/logs/cabinet-agenda.log 2>&1
+
+# Mails Doctolib (IMAP) — confirm + SEUL canal WA annulation. Toutes les minutes.
+* * * * * cd /home/ubuntu/kine-server-whatsapp/kine-parcours-patient-automation/runtime && .venv/bin/python3 -m app.workers.imap_doctolib >>/home/ubuntu/logs/cabinet-imap.log 2>&1
+
+# (désactivé) Patient sans réponse → e-mail cabinet : trop de bruit, inutile.

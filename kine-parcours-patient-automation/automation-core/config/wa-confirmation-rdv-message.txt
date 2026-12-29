@@ -1,0 +1,8 @@
+Bonjour et bienvenue au Cabinet Belkhaan Kine !
+
+Votre rendez-vous est bien confirmé le [appointment_date] à [appointment_time], au 265 Rue d'Épinay, 95100 Argenteuil.
+
+Merci de vous présenter à l'heure avec vos documents (ordonnance, mutuelle si besoin). Le paiement s'effectue au cabinet (CB, chèque).
+
+À bientôt,
+L'équipe Belkhaan Kine

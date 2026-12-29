@@ -1,0 +1,563 @@
+{
+  "version": 1,
+  "use_cases": [
+    {
+      "id": "wa_accueil",
+      "label": "Accueil (premier contact)",
+      "category": "WhatsApp — Accueil & FAQ",
+      "description": "Envoyé une seule fois au premier message d'un patient.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "system",
+      "priority": 40,
+      "keywords": [],
+      "example_patient": "Bonjour",
+      "example_context": "Premier message d'un nouveau patient.",
+      "example_placeholder_values": {},
+      "placeholders": [],
+      "legacy_file": "wa-accueil-message.txt",
+      "replies": [
+        {
+          "id": "8dda5d1e120a",
+          "text": "Bonjour et bienvenue au Cabinet Belkhaan Kine.\n\nJe suis l'assistant du cabinet. Je peux vous aider pour un rendez-vous, l'accès, vos documents ou une question pratique.\n\nComment puis-je vous aider ?"
+        }
+      ]
+    },
+    {
+      "id": "salutation",
+      "label": "Salutation (bonjour / salut)",
+      "category": "WhatsApp — Accueil & FAQ",
+      "description": "Réponse polie quand le patient envoie seulement un bonjour.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "inbound",
+      "priority": 90,
+      "keywords": [],
+      "example_patient": "Bonjour",
+      "example_context": "Le patient salue sans autre demande (détecté automatiquement).",
+      "example_placeholder_values": {},
+      "placeholders": [],
+      "legacy_file": "wa-salutation-message.txt",
+      "replies": [
+        {
+          "id": "salutation-default",
+          "text": "Bonjour,\n\nMerci pour votre message. Je suis l'assistant du Cabinet Belkhaan Kine.\n\nDites-moi simplement ce dont vous avez besoin — par exemple un rendez-vous, l'adresse, vos documents ou une autre question — et je vous oriente."
+        }
+      ]
+    },
+    {
+      "id": "faq_acces",
+      "label": "FAQ — Adresse / accès",
+      "category": "WhatsApp — Accueil & FAQ",
+      "description": "Réponse aux questions d'adresse, localisation, « où ».",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "inbound",
+      "priority": 20,
+      "keywords": [
+        "adresse",
+        "acces",
+        "localiser",
+        "localisation",
+        "se trouve",
+        "trouver le cabinet"
+      ],
+      "example_patient": "Où se trouve le cabinet ?",
+      "example_context": "Le patient cherche l'adresse.",
+      "example_placeholder_values": {},
+      "placeholders": [],
+      "legacy_file": "faq-acces-message.txt",
+      "replies": [
+        {
+          "id": "339c34b7312d",
+          "text": "Le cabinet se trouve au 265 Rue d'Épinay, 95100 Argenteuil. Pour la prise de rendez-vous, merci d'utiliser exclusivement Doctolib : https://www.doctolib.fr/masseur-kinesitherapeute/argenteuil/sarah-tayach. Pour toute autre question pratique, n'hésitez pas à nous le faire savoir via ce canal."
+        }
+      ]
+    },
+    {
+      "id": "faq_stationnement",
+      "label": "FAQ — Stationnement / parking",
+      "category": "WhatsApp — Accueil & FAQ",
+      "description": "Réponse parking, voiture, se garer.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "inbound",
+      "priority": 65,
+      "keywords": [
+        "parking",
+        "stationnement",
+        "garer",
+        "gare",
+        "voiture",
+        "se garer",
+        "me garer",
+        "stationner"
+      ],
+      "example_patient": "Où je peux me garer ?",
+      "example_context": "Le patient vient en voiture.",
+      "example_placeholder_values": {},
+      "placeholders": [],
+      "legacy_file": "faq-stationnement-message.txt",
+      "replies": [
+        {
+          "id": "c98b5883901f",
+          "text": "Les options de stationnement les plus proches sont la Rue de Champguerin (2-5 min à pied), la Rue des Bretons (5-7 min) ou, si vous vous garez plus bas dans la Rue de Champguerin, l'accès est aussi possible via la Place des Landais. Aucune place n'est réservée ni garantie."
+        }
+      ]
+    },
+    {
+      "id": "faq_paiement",
+      "label": "FAQ — Paiement / tarifs",
+      "category": "WhatsApp — Accueil & FAQ",
+      "description": "Modes de paiement, prix, tarif.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "inbound",
+      "priority": 70,
+      "keywords": [
+        "payer",
+        "tarif",
+        "prix",
+        "paiement"
+      ],
+      "example_patient": "Vous acceptez la carte bancaire ?",
+      "example_context": "Question sur le paiement.",
+      "example_placeholder_values": {},
+      "placeholders": [],
+      "legacy_file": "faq-paiement-message.txt",
+      "replies": [
+        {
+          "id": "c31411f1a3c5",
+          "text": "Le paiement s'effectue au cabinet, le jour de votre rendez-vous. Nous acceptons la carte bancaire et le chèque. Les conditions de prise en charge et l'éventuel reste à charge dépendent de votre situation administrative et de votre couverture complémentaire."
+        }
+      ]
+    },
+    {
+      "id": "faq_documents",
+      "label": "FAQ — Documents",
+      "category": "WhatsApp — Accueil & FAQ",
+      "description": "Ordonnance, mutuelle, documents à apporter.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "inbound",
+      "priority": 60,
+      "keywords": [
+        "document",
+        "ordonnance"
+      ],
+      "example_patient": "Quels documents dois-je apporter ?",
+      "example_context": "Le patient prépare son dossier.",
+      "example_placeholder_values": {},
+      "placeholders": [],
+      "legacy_file": "faq-documents-message.txt",
+      "replies": [
+        {
+          "id": "c77934373010",
+          "text": "Selon votre situation, nous pouvons vous demander : une ordonnance médicale, votre carte de mutuelle, une attestation de droits, et le cas échéant des documents liés à un accident du travail. Transmettez-les dès que possible via Doctolib pour faciliter la préparation de votre dossier."
+        }
+      ]
+    },
+    {
+      "id": "faq_tenue",
+      "label": "FAQ — Tenue",
+      "category": "WhatsApp — Accueil & FAQ",
+      "description": "Habits / tenue pour la séance.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "inbound",
+      "priority": 55,
+      "keywords": [
+        "tenue",
+        "habits"
+      ],
+      "example_patient": "Comment je dois m'habiller ?",
+      "example_context": "Question sur la tenue.",
+      "example_placeholder_values": {},
+      "placeholders": [],
+      "legacy_file": "faq-tenue-message.txt",
+      "replies": [
+        {
+          "id": "34923cf98e2a",
+          "text": "Pour votre séance, nous vous recommandons une tenue souple, fluide ou sportive, qui permet une bonne liberté de mouvement. Prévoyez également une paire de chaussettes propres si vos chaussures restent à l'entrée du cabinet."
+        }
+      ]
+    },
+    {
+      "id": "faq_regles",
+      "label": "Règles du cabinet",
+      "category": "WhatsApp — Accueil & FAQ",
+      "description": "Règles de vie au cabinet.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "inbound",
+      "priority": 50,
+      "keywords": [
+        "regle",
+        "règle",
+        "calme",
+        "hygiene",
+        "hygiène",
+        "respect",
+        "materiel",
+        "matériel"
+      ],
+      "example_patient": "Quelles sont les règles du cabinet ?",
+      "example_context": "Le patient demande le règlement.",
+      "example_placeholder_values": {},
+      "placeholders": [],
+      "legacy_file": "wa-regles-cabinet-message.txt",
+      "replies": [
+        {
+          "id": "dcdb58c9b1be",
+          "text": "Le cabinet vous accueille dans un environnement calme et respectueux. Nous vous remercions de respecter les horaires, la tenue adaptée (souple ou sportive), le calme, l'hygiène et le matériel mis à disposition."
+        }
+      ]
+    },
+    {
+      "id": "rdv",
+      "label": "Orientation Doctolib (prise de RDV)",
+      "category": "WhatsApp — Accueil & FAQ",
+      "description": "Quand le patient demande un rendez-vous.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "inbound",
+      "priority": 90,
+      "keywords": [
+        "rdv",
+        "rendez",
+        "doctolib"
+      ],
+      "example_patient": "Je voudrais prendre un rendez-vous",
+      "example_context": "Le patient veut réserver (Doctolib uniquement).",
+      "example_placeholder_values": {},
+      "placeholders": [],
+      "legacy_file": "doctolib-orientation-message.txt",
+      "replies": [
+        {
+          "id": "5ef9ef92169e",
+          "text": "Pour réserver votre rendez-vous, je vous invite à utiliser notre plateforme Doctolib : https://www.doctolib.fr/masseur-kinesitherapeute/argenteuil/sarah-tayach. La réservation se fait directement en ligne. Pensez à bien renseigner votre numéro de téléphone et votre adresse e-mail. Selon votre situation, nous vous demanderons une ordonnance médicale, votre carte de mutuelle et/ou une attestation de droits."
+        }
+      ]
+    },
+    {
+      "id": "confirmation_rdv",
+      "label": "Confirmation de rendez-vous",
+      "category": "WhatsApp — Parcours RDV",
+      "description": "Envoyé après détection d'un e-mail Doctolib (nouveau patient).",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "system",
+      "priority": 40,
+      "keywords": [],
+      "example_patient": "(automatique après RDV Doctolib)",
+      "example_context": "Le patient vient de réserver sur Doctolib — pas de message patient, envoi proactif.",
+      "example_placeholder_values": {
+        "[appointment_date]": "17/08/2026",
+        "[appointment_time]": "10:30"
+      },
+      "placeholders": [
+        "[appointment_date]",
+        "[appointment_time]"
+      ],
+      "legacy_file": "wa-confirmation-rdv-message.txt",
+      "replies": [
+        {
+          "id": "306e15e726c9",
+          "text": "Bonjour et bienvenue au Cabinet Belkhaan Kine !\n\nVotre rendez-vous est bien confirmé le [appointment_date] à [appointment_time], au 265 Rue d'Épinay, 95100 Argenteuil.\n\nMerci de vous présenter à l'heure avec vos documents (ordonnance, mutuelle si besoin). Le paiement s'effectue au cabinet (CB, chèque).\n\nÀ bientôt,\nL'équipe Belkhaan Kine"
+        }
+      ]
+    },
+    {
+      "id": "rappel_j1",
+      "label": "Rappel J-1 (la veille)",
+      "category": "WhatsApp — Parcours RDV",
+      "description": "Rappel automatique la veille du RDV.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "system",
+      "priority": 40,
+      "keywords": [],
+      "example_patient": "(automatique la veille du RDV)",
+      "example_context": "Envoi automatique J-1 — pas de message patient.",
+      "example_placeholder_values": {
+        "[DATE]": "17/08/2026",
+        "[HEURE]": "10:30"
+      },
+      "placeholders": [
+        "[DATE]",
+        "[HEURE]"
+      ],
+      "legacy_file": "rappel-j1-message.txt",
+      "replies": [
+        {
+          "id": "06bd9dd50301",
+          "text": "Rappel : vous avez un rendez-vous demain [DATE] à [HEURE] au cabinet, 265 Rue d'Épinay, 95100 Argenteuil. Prévoyez une tenue souple ou sportive. En cas d'empêchement, merci de nous prévenir le plus tôt possible."
+        }
+      ]
+    },
+    {
+      "id": "rappel_h2",
+      "label": "Rappel H-2 (2 heures avant)",
+      "category": "WhatsApp — Parcours RDV",
+      "description": "Rappel 2 heures avant le RDV.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "system",
+      "priority": 40,
+      "keywords": [],
+      "example_patient": "(automatique 2 h avant)",
+      "example_context": "Envoi automatique H-2 — pas de message patient.",
+      "example_placeholder_values": {
+        "[HEURE]": "10:30"
+      },
+      "placeholders": [
+        "[HEURE]"
+      ],
+      "legacy_file": "rappel-h2-message.txt",
+      "replies": [
+        {
+          "id": "d62c58ab7e32",
+          "text": "Votre rendez-vous a lieu dans 2 heures, à [HEURE], 265 Rue d'Épinay, 95100 Argenteuil. Pour le stationnement, la Rue de Champguerin (2-5 min à pied) et la Rue des Bretons (5-7 min) sont les options les plus proches. Le stationnement n'est pas garanti."
+        }
+      ]
+    },
+    {
+      "id": "retard",
+      "label": "Retard patient",
+      "category": "WhatsApp — Parcours RDV",
+      "description": "Quand le patient signale un retard.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "inbound",
+      "priority": 100,
+      "keywords": [
+        "retard"
+      ],
+      "example_patient": "Je suis en retard de 10 minutes",
+      "example_context": "Le patient prévient d'un retard.",
+      "example_placeholder_values": {},
+      "placeholders": [],
+      "legacy_file": "wa-retard-message.txt",
+      "replies": [
+        {
+          "id": "8473eaf7f306",
+          "text": "Merci de nous avoir informés. Nous prenons note de votre situation. Si vous pensez avoir plus de 10 minutes de retard, nous vous recommandons de nous contacter directement via ce canal afin de vous orienter vers une solution."
+        }
+      ]
+    },
+    {
+      "id": "annulation",
+      "label": "Annulation",
+      "category": "WhatsApp — Parcours RDV",
+      "description": "Demande d'annulation : transmission e-mail au cabinet, puis confirmation WA après annulation Doctolib.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "inbound",
+      "priority": 95,
+      "keywords": [
+        "annul"
+      ],
+      "example_patient": "Je voudrais annuler mon rendez-vous",
+      "example_context": "Le patient veut annuler via le chat.",
+      "example_placeholder_values": {
+        "[DATE]": "17/08/2026",
+        "[HEURE]": "10:30"
+      },
+      "placeholders": [
+        "[DATE]",
+        "[HEURE]"
+      ],
+      "legacy_file": "wa-annulation-message.txt",
+      "replies": [
+        {
+          "id": "fb5dd8f65c19",
+          "text": "Nous avons bien transmis votre demande d'annulation pour le rendez-vous du [DATE] à [HEURE] à l'équipe du cabinet.\n\nDès que le rendez-vous sera annulé de leur côté, vous recevrez une confirmation sur WhatsApp.\n\nSi vous préférez, vous pouvez aussi annuler directement sur Doctolib : https://www.doctolib.fr/masseur-kinesitherapeute/argenteuil/sarah-tayach"
+        }
+      ]
+    },
+    {
+      "id": "modification",
+      "label": "Modification / déplacement de RDV",
+      "category": "WhatsApp — Parcours RDV",
+      "description": "RDV déplacé.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "system",
+      "priority": 40,
+      "keywords": [],
+      "example_patient": "(automatique si RDV modifié sur Doctolib)",
+      "example_context": "Notification de modification de créneau.",
+      "example_placeholder_values": {
+        "[DATE]": "18/08/2026",
+        "[HEURE]": "14:00"
+      },
+      "placeholders": [
+        "[DATE]",
+        "[HEURE]"
+      ],
+      "legacy_file": "wa-modification-message.txt",
+      "replies": [
+        {
+          "id": "b02ee48b7fcd",
+          "text": "Votre rendez-vous a été modifié. Nouveau créneau : [DATE] à [HEURE]. L'adresse reste inchangée : 265 Rue d'Épinay, 95100 Argenteuil."
+        }
+      ]
+    },
+    {
+      "id": "post_consultation",
+      "label": "Post-consultation",
+      "category": "WhatsApp — Parcours RDV",
+      "description": "Message après la séance.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "system",
+      "priority": 40,
+      "keywords": [],
+      "example_patient": "(automatique après la séance)",
+      "example_context": "Envoi de suivi post-consultation.",
+      "example_placeholder_values": {},
+      "placeholders": [],
+      "legacy_file": "post-consultation-message.txt",
+      "replies": [
+        {
+          "id": "4157b583b24f",
+          "text": "Merci de votre visite. Nous espérons que cette séance s'est bien déroulée. Pour la suite de votre suivi, vous pouvez reprendre rendez-vous directement sur Doctolib : https://www.doctolib.fr/masseur-kinesitherapeute/argenteuil/sarah-tayach. Votre implication est essentielle au bon déroulement et à l'efficacité de votre rééducation."
+        }
+      ]
+    },
+    {
+      "id": "besoin_humain",
+      "label": "Escalade humaine",
+      "category": "WhatsApp — Alertes",
+      "description": "Réponse au patient quand il demande un humain.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "inbound",
+      "priority": 85,
+      "keywords": [
+        "humain",
+        "appel",
+        "besoin d'un",
+        "besoin d un",
+        "parler a",
+        "parler à",
+        "quelqu'un",
+        "quelqu un",
+        "operateur",
+        "opérateur",
+        "conseiller"
+      ],
+      "example_patient": "Je veux parler à quelqu'un",
+      "example_context": "Le patient demande une intervention humaine.",
+      "example_placeholder_values": {},
+      "placeholders": [],
+      "legacy_file": "wa-escalade-message.txt",
+      "replies": [
+        {
+          "id": "d2697017f683",
+          "text": "Votre demande nécessite l'intervention d'un membre de notre équipe. Nous transmettrons votre message à la personne compétente qui reviendra vers vous dans les meilleurs délais. Merci pour votre patience."
+        }
+      ]
+    },
+    {
+      "id": "relance_doc_manquant",
+      "label": "Relance document manquant",
+      "category": "WhatsApp — Documents",
+      "description": "Relance si document manquant.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "system",
+      "priority": 40,
+      "keywords": [],
+      "example_patient": "(relance cabinet)",
+      "example_context": "Document manquant détecté — relance au patient.",
+      "example_placeholder_values": {},
+      "placeholders": [],
+      "legacy_file": "wa-relance-doc-manquant-message.txt",
+      "replies": [
+        {
+          "id": "d3f6b85f720a",
+          "text": "Nous n'avons pas encore reçu votre [DOCUMENT MANQUANT]. Ce document est nécessaire pour la bonne préparation de votre dossier. Pouvez-vous nous le transmettre dès que possible via Doctolib ? Merci pour votre réactivité."
+        }
+      ]
+    },
+    {
+      "id": "relance_doc_illisible",
+      "label": "Relance document illisible",
+      "category": "WhatsApp — Documents",
+      "description": "Relance si document illisible.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "system",
+      "priority": 40,
+      "keywords": [],
+      "example_patient": "(document reçu illisible)",
+      "example_context": "Le patient a envoyé un document non exploitable.",
+      "example_placeholder_values": {},
+      "placeholders": [],
+      "legacy_file": "wa-relance-doc-illisible-message.txt",
+      "replies": [
+        {
+          "id": "b218bf1ac43b",
+          "text": "Le document que vous nous avez transmis ({{ doc_type }}) n'est pas exploitable : il semble flou, tronqué ou incomplet. Pourriez-vous nous envoyer une nouvelle photo, nette et complète, à la lumière ? Merci pour votre compréhension."
+        }
+      ]
+    },
+    {
+      "id": "sms_fallback_j1",
+      "label": "SMS fallback rappel J-1",
+      "category": "SMS",
+      "description": "SMS si WhatsApp J-1 non livré (si activé).",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "system",
+      "priority": 40,
+      "keywords": [],
+      "example_patient": "(SMS auto si WhatsApp non livré)",
+      "example_context": "Fallback SMS pour le rappel J-1.",
+      "example_placeholder_values": {
+        "[DATE]": "17/08/2026",
+        "[HEURE]": "10:30"
+      },
+      "placeholders": [
+        "[DATE]",
+        "[HEURE]"
+      ],
+      "legacy_file": "sms-fallback-j1-message.txt",
+      "replies": [
+        {
+          "id": "5b37d2e6a4e4",
+          "text": "Rappel RDV demain [DATE] a [HEURE] au 265 Rue d'Epinay Argenteuil. Tenue souple. Prevenir si empechement."
+        }
+      ]
+    },
+    {
+      "id": "sms_no_response",
+      "label": "SMS — pas de réponse WhatsApp",
+      "category": "SMS",
+      "description": "SMS si le patient ne répond pas sur WhatsApp.",
+      "builtin": true,
+      "enabled": true,
+      "trigger": "system",
+      "priority": 40,
+      "keywords": [],
+      "example_patient": "(SMS auto sans réponse patient)",
+      "example_context": "Le patient n'a pas répondu au WhatsApp.",
+      "example_placeholder_values": {
+        "[DATE]": "17/08/2026",
+        "[HEURE]": "10:30"
+      },
+      "placeholders": [
+        "[DATE]",
+        "[HEURE]"
+      ],
+      "legacy_file": "sms-no-response-message.txt",
+      "replies": [
+        {
+          "id": "09d995a53a26",
+          "text": "Bonjour, nous n'avons pas eu de retour sur WhatsApp concernant votre rendez-vous du [DATE] a [HEURE] au cabinet (265 Rue d'Épinay, Argenteuil). Merci de nous repondre ou de confirmer via Doctolib. Le cabinet."
+        }
+      ]
+    }
+  ]
+}

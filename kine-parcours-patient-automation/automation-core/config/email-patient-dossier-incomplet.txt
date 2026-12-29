@@ -1,0 +1,9 @@
+Objet: Votre dossier - document(s) manquant(s)
+
+Madame, Monsieur,
+
+À la suite de votre prise de rendez-vous au cabinet de kinésithérapie, nous constatons que votre dossier est incomplet. Les documents suivants n'ont pas encore été reçus ou ne sont pas exploitables : [LISTE DOCUMENTS].
+
+Nous vous remercions de bien vouloir les transmettre dès que possible, de préférence via Doctolib, afin de préparer au mieux votre venue. Les conditions de prise en charge et l'éventuel reste à charge dépendent de votre situation administrative et de votre couverture complémentaire.
+
+Cordialement, le cabinet.

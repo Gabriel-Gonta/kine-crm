@@ -1,0 +1,28 @@
+{
+  "object": "whatsapp_business_account",
+  "entry": [
+    {
+      "id": "WABA_ID_EXAMPLE",
+      "changes": [
+        {
+          "field": "messages",
+          "value": {
+            "messaging_product": "whatsapp",
+            "metadata": {
+              "display_phone_number": "15559632607",
+              "phone_number_id": "PHONE_NUMBER_ID_EXAMPLE"
+            },
+            "statuses": [
+              {
+                "id": "wamid.HBgLMzM2MTI2NzQyNDYVAgARGBI5",
+                "status": "delivered",
+                "timestamp": "1715689300",
+                "recipient_id": "33600000001"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

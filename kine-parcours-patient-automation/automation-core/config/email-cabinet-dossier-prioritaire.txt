@@ -1,0 +1,5 @@
+Objet: Dossier prioritaire - [NOM PATIENT] - [DATE RDV]
+
+Alerte automatique : Le dossier de [PRENOM NOM], RDV le [DATE] à [HEURE], est classé incomplet prioritaire.
+
+Document(s) manquant(s) : [LISTE]. Une relance automatique a été envoyée au patient. Une intervention manuelle peut être nécessaire si aucune réponse n'est reçue avant [DEADLINE].

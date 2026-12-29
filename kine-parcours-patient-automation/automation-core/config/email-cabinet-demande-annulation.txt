@@ -1,0 +1,9 @@
+Objet: Demande d'annulation RDV - [NOM PATIENT] - [DATE RDV] [HEURE]
+
+Le patient [NOM PATIENT] ([TELEPHONE][EMAIL_SUFFIX]) demande l'annulation de son rendez-vous du [DATE RDV] à [HEURE].
+
+Message WhatsApp du patient :
+[MESSAGE]
+
+Merci d'annuler ce créneau sur Doctolib Pro.
+Une confirmation WhatsApp sera envoyée automatiquement au patient une fois l'annulation détectée sur l'agenda.

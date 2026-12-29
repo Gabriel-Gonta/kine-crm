@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Belkhaan · Doctolib → WhatsApp",
+  "version": "1.0.0",
+  "description": "Extension privée : envoie un RDV Doctolib Pro vers le bot WhatsApp du cabinet.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://pro.doctolib.fr/*",
+    "https://www.doctolib.fr/*",
+    "https://api.belkhaan-kine.fr/*"
+  ],
+  "action": {
+    "default_title": "Belkhaan Doctolib",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://pro.doctolib.fr/*", "https://www.doctolib.fr/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

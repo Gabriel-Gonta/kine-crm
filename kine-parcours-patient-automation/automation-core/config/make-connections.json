@@ -1,0 +1,37 @@
+{
+  "orchestrator": "Make.com",
+  "phase": "PHASE 1",
+  "connections": [
+    {
+      "name": "WABA-Kine",
+      "service": "WhatsApp Business API",
+      "provider": "360dialog",
+      "integration_mode": "make_native_module",
+      "credential": "API_KEY"
+    },
+    {
+      "name": "Brevo-Kine",
+      "service": "Brevo",
+      "integration_mode": "make_native_module",
+      "credential": "API_KEY"
+    },
+    {
+      "name": "Claude-API",
+      "service": "Anthropic Claude",
+      "integration_mode": "http_custom",
+      "endpoint": "https://api.anthropic.com/v1/messages",
+      "headers": {
+        "Authorization": "Bearer {API_KEY}",
+        "Content-Type": "application/json",
+        "x-api-key": "{ANTHROPIC_KEY}",
+        "anthropic-version": "2023-06-01"
+      }
+    },
+    {
+      "name": "GSheets-Kine",
+      "service": "Google Sheets",
+      "integration_mode": "oauth2_google",
+      "credential": "OAUTH2"
+    }
+  ]
+}

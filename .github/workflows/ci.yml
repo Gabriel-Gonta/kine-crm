@@ -1,0 +1,160 @@
+name: CI
+
+# Chaque push et chaque pull request passe par : tests serveur, tests interface, contrôles de sécurité
+# et attaque automatique de l'appli démarrée (DAST). La pré-prod n'est mise à jour que si TOUT est vert.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUNTIME: kine-parcours-patient-automation/runtime
+  WEB: belkhaan-admin
+
+jobs:
+  serveur:
+    name: Serveur — lint + tests unitaires et de sécurité
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ${{ env.RUNTIME }}/requirements*.txt
+      - run: pip install -r $RUNTIME/requirements-dev.txt
+      - name: Lint (ruff, règles de sécurité incluses)
+        run: ruff check $RUNTIME
+      - name: Tests (unitaires + attaques)
+        working-directory: ${{ env.RUNTIME }}
+        run: pytest -q --cov=app --cov-report=term-missing:skip-covered --cov-report=xml
+      - uses: actions/upload-artifact@v4
+        with: { name: couverture-serveur, path: "${{ env.RUNTIME }}/coverage.xml", retention-days: 14 }
+
+  interface:
+    name: Interface — types, tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults: { run: { working-directory: belkhaan-admin } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: belkhaan-admin/package-lock.json }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx vite build
+      - uses: actions/upload-artifact@v4
+        with: { name: interface, path: belkhaan-admin/dist, retention-days: 7 }
+
+  securite:
+    name: Sécurité — secrets, dépendances, analyse du code
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: Aucun secret dans le dépôt ni dans son historique (gitleaks)
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar -xz gitleaks
+          ./gitleaks git --redact --no-banner --config .gitleaks.toml --exit-code 1 .
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r $RUNTIME/requirements-dev.txt
+      - name: Analyse statique Python (bandit)
+        run: bandit -q -c pyproject.toml -r $RUNTIME/app -ll
+      - name: Failles connues dans les dépendances Python (pip-audit)
+        run: pip-audit -r $RUNTIME/requirements.txt --strict
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Failles connues dans les dépendances JavaScript (npm audit)
+        working-directory: belkhaan-admin
+        run: npm audit --audit-level=moderate
+
+  attaque:
+    name: Attaque de l'appli démarrée (fuzzing authentifié + OWASP ZAP)
+    needs: [serveur]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r $RUNTIME/requirements.txt schemathesis==4.36.5
+      # Le mode strict (pré-prod/prod) est déjà vérifié par tests/test_security.py ; ici on démarre le serveur
+      # avec sa description d'API publiée pour que les attaques visent chacune des routes.
+      - name: Démarre le serveur
+        working-directory: ${{ env.RUNTIME }}
+        run: |
+          export CRM_ENV=development CRM_JOBS=off CRM_COOKIE_SECURE=false CRM_DATA_DIR=$RUNNER_TEMP/data SQLITE_PATH=$RUNNER_TEMP/c.db
+          export CRM_BOOTSTRAP_EMAIL=fuzz@belkhaan.fr CRM_BOOTSTRAP_PASSWORD="Fz-$(openssl rand -hex 12)-Ci"
+          echo "$CRM_BOOTSTRAP_PASSWORD" > $RUNNER_TEMP/fuzzpwd
+          export CONFIG_DIR=$PWD/../automation-core/config
+          export CRM_ENCRYPTION_KEY=$(python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
+          export CRM_HASH_PEPPER=$(openssl rand -hex 32) ADMIN_JWT_SECRET=$(openssl rand -hex 32) ADMIN_PASSWORD=$(openssl rand -hex 24)
+          export WEBHOOK_SECRET=$(openssl rand -hex 24) WEBHOOK_PATH_TOKEN=$(openssl rand -hex 24)
+          nohup uvicorn app.main:app --host 0.0.0.0 --port 8090 > $RUNNER_TEMP/server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:8090/healthz && exit 0; sleep 1; done
+          cat $RUNNER_TEMP/server.log; exit 1
+      - name: Fuzzing de toutes les routes, connecté en titulaire (aucune erreur 500 tolérée)
+        working-directory: ${{ env.RUNTIME }}
+        run: |
+          python tests/fuzz/session.py http://localhost:8090 fuzz@belkhaan.fr "$(cat $RUNNER_TEMP/fuzzpwd)" $RUNNER_TEMP/h
+          st run http://localhost:8090/openapi.json \
+            -H "$(sed -n 1p $RUNNER_TEMP/h)" -H "$(sed -n 2p $RUNNER_TEMP/h)" \
+            --checks not_a_server_error --max-examples 8 --workers 2 --phases coverage,fuzzing \
+            --exclude-path-regex 'logout|/auth/password|/auth/totp|/users/.*/reset|/doctolib/refresh'
+      - name: Aucune trace d'erreur interne côté serveur
+        if: always()
+        run: |
+          if grep -q "Traceback" $RUNNER_TEMP/server.log; then
+            grep -B2 -A30 "Traceback" $RUNNER_TEMP/server.log | head -150; exit 1; fi
+      - name: Scan OWASP ZAP de l'API
+        run: |
+          mkdir -p $RUNNER_TEMP/zap && chmod 777 $RUNNER_TEMP/zap && cp .zap/rules.tsv $RUNNER_TEMP/zap/
+          docker run --rm --network host -v $RUNNER_TEMP/zap:/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable \
+            zap-api-scan.py -t http://localhost:8090/openapi.json -f openapi -c rules.tsv \
+            -J rapport.json -r rapport.html -I -z "-config api.disablekey=true" || true
+          test -s $RUNNER_TEMP/zap/rapport.json
+      - name: Verdict ZAP (bloque sur tout risque moyen ou élevé)
+        run: python .zap/verdict.py $RUNNER_TEMP/zap/rapport.json .zap/rules.tsv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapport-zap
+          path: ${{ runner.temp }}/zap/rapport.*
+          if-no-files-found: ignore
+
+  preprod:
+    name: Publication pour la pré-prod
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: [serveur, interface, securite, attaque]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write   # uniquement pour écrire la branche deploy-preprod
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: interface, path: belkhaan-admin/dist }
+      - name: Écrit la version validée sur la branche deploy-preprod (le serveur la récupère tout seul)
+        run: |
+          git config user.name "ci-kine-crm"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout --orphan deploy-preprod
+          git add -A
+          git add -f belkhaan-admin/dist
+          git commit -q -m "Pré-prod : ${GITHUB_SHA::12} (tous les contrôles verts)"
+          git push -q -f origin deploy-preprod
+          echo "Publié : ${GITHUB_SHA::12}" >> $GITHUB_STEP_SUMMARY

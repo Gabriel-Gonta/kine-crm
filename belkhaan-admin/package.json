@@ -11,7 +11,7 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
-    "@fontsource/atkinson-hyperlegible-mono": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible-mono": "^6.0.0",
     "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
     "@fontsource/parkinsans": "^5.3.1",
     "qrcode": "^1.5.4",

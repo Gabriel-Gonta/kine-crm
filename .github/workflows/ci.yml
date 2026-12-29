@@ -127,7 +127,7 @@ jobs:
       contents: write   # uniquement pour écrire la branche deploy-preprod
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { name: interface, path: belkhaan-admin/dist }
       - name: Écrit la version validée sur la branche deploy-preprod (le serveur la récupère tout seul)
         run: |

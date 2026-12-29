@@ -5,5 +5,5 @@ pydantic-settings>=2.6.0,<3
 python-dotenv>=1.0.0,<2
 playwright>=1.49.0,<2
 cryptography>=50,<52
-python-multipart>=0.0.9,<1
+python-multipart>=0.0.37,<1
 email-validator>=2.1,<3

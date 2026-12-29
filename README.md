@@ -49,6 +49,9 @@ CodeQL analyse aussi le code à chaque push sur `main` et chaque semaine. Depend
 https://crm.belkhaan-kine.fr — tout le site est protégé par un mot de passe que seul le propriétaire connaît,
 et ne contient **que des données factices**. Installation : voir l'en-tête de `deploy/preprod/install.sh`.
 
+Protections du serveur : HTTPS seul (TLS 1.2/1.3, HSTS), en-têtes de sécurité stricts, limitation de débit sur
+l'API et la connexion, et fail2ban qui bannit toute IP ratant 5 fois le mot de passe d'accès en 10 minutes.
+
 ## Sécurité
 
 Voir [SECURITY.md](SECURITY.md).

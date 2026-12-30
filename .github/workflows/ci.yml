@@ -37,7 +37,7 @@ jobs:
       - name: Tests (unitaires + attaques)
         working-directory: ${{ env.RUNTIME }}
         run: pytest -q --cov=app --cov-report=term-missing:skip-covered --cov-report=xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: couverture-serveur, path: "${{ env.RUNTIME }}/coverage.xml", retention-days: 14 }
 
   interface:
@@ -54,7 +54,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npx vite build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: interface, path: belkhaan-admin/dist, retention-days: 7 }
 
   securite:
@@ -129,7 +129,7 @@ jobs:
           test -s $RUNNER_TEMP/zap/rapport.json
       - name: Verdict ZAP (bloque sur tout risque moyen ou élevé)
         run: python .zap/verdict.py $RUNNER_TEMP/zap/rapport.json .zap/rules.tsv
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: rapport-zap
